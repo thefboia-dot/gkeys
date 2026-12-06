@@ -1,0 +1,43 @@
+name: GKeys
+options:
+  bundleIdPrefix: __PREFIX__
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  GKeys:
+    type: application
+    platform: iOS
+    sources: [App]
+    info:
+      path: Config/App-Info.plist
+      properties:
+        CFBundleDisplayName: GKeys
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: __PREFIX__.gkeys
+    dependencies:
+      - target: GKeysKeyboard
+  GKeysKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [Keyboard]
+    info:
+      path: Config/Keyboard-Info.plist
+      properties:
+        CFBundleDisplayName: GKeys
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: __PREFIX__.gkeys.keyboard
